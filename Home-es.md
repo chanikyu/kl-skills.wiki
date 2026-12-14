@@ -31,6 +31,7 @@ gates comprueban que se hizo; la wiki guarda lo aprendido.
 | [natural-answering](natural-answering-es) | Escribe sin saltarse términos, puntos de comparación ni el paso hasta la conclusión |
 | [readable-code](readable-code-es) | Los nombres dicen qué contienen; los comentarios, por qué |
 | [no-hardcoding](no-hardcoding-es) | Mantiene listas, rutas y umbrales fuera del código |
+| [count-by-command](count-by-command-es) | Cuenta con un comando, así la misma pregunta recibe el mismo número |
 
 **Trabajo**
 

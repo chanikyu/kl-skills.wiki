@@ -31,7 +31,7 @@ La primera línea añade este repositorio como marketplace; la segunda instala e
 Los hooks se cargan cuando empieza una sesión, así que reinicia Claude Code. La primera línea de la nueva sesión debería decir:
 
 ```
-KL-SKILLS GATES v<version> — loaded, 12 rules enforced
+KL-SKILLS GATES v<version> — loaded, 14 rules enforced
 ```
 
 Si no aparece el banner, los hooks no se están ejecutando. Abre `/plugin` y comprueba que kl-skills está activado.
@@ -53,6 +53,23 @@ claude plugin uninstall kl-skills@kl-skills
 
 Lo que se queda: tu wiki en `~/llm-wiki-docs/` con su grafo, tus planes y las listas de comprobación en
 `~/.claude/checklists/`. Son tuyos, no del plugin.
+
+## Usarlo en Codex
+
+Comprobado con Codex CLI 0.163. Escribe en una terminal:
+
+```sh
+codex plugin marketplace add chanikyu/kl-skills
+codex plugin add kl-skills@kl-skills
+```
+
+- Las compuertas no se ejecutan hasta que las apruebas. Codex pide aprobación por cada hook: abre Codex,
+  escribe `/hooks` y confía en los hooks de `kl-skills` (app de escritorio: Settings → Hooks). Vuelve a
+  aprobarlos tras una actualización que los cambie.
+- Llama a una skill con el nombre del plugin delante, como `$kl-skills:wiki-recall`. Con muchas skills
+  instaladas, Codex puede dejar algunas fuera de la lista que ve el modelo; llamarlas por su nombre sigue
+  funcionando.
+- Actualizar: `codex plugin marketplace upgrade kl-skills`. Desinstalar: `codex plugin remove kl-skills@kl-skills`.
 
 ---
 

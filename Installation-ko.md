@@ -34,7 +34,7 @@ Claude Code 에서 입력한다.
 새 세션의 첫 줄은 이렇게 나와야 한다.
 
 ```
-KL-SKILLS GATES v<version> — loaded, 12 rules enforced
+KL-SKILLS GATES v<version> — loaded, 14 rules enforced
 ```
 
 배너(= 첫 줄에 뜨는 안내 문구)가 없으면 훅이 돌지 않는 것이다. `/plugin` 을 열어 `kl-skills` 가 켜져 있는지 확인한다.
@@ -56,6 +56,21 @@ claude plugin uninstall kl-skills@kl-skills
 
 지워도 남는 것이 있다. `~/llm-wiki-docs/` 에 있는 위키와 그 그래프, 계획서, `~/.claude/checklists/` 에 있는 체크리스트다.
 이것들은 플러그인의 것이 아니라 사용자의 것이다.
+
+## 코덱스(Codex)에서 쓰기
+
+코덱스 CLI 0.163 에서 확인했다. 터미널에서 입력한다.
+
+```sh
+codex plugin marketplace add chanikyu/kl-skills
+codex plugin add kl-skills@kl-skills
+```
+
+- 게이트는 승인하기 전에는 돌지 않는다. 코덱스는 훅마다 승인을 받는다. 코덱스를 켜고 `/hooks` 를 입력해
+  `kl-skills` 훅을 승인한다(데스크톱 앱은 설정 → Hooks). 업데이트로 훅이 바뀌면 다시 승인한다.
+- 스킬은 `$kl-skills:wiki-recall` 처럼 플러그인 이름을 붙여 부른다. 깔린 스킬이 많으면 코덱스가 모델에게
+  보여 주는 목록에서 일부를 뺀다. 그때도 이름으로 부르면 쓸 수 있다.
+- 업데이트: `codex plugin marketplace upgrade kl-skills`. 지우기: `codex plugin remove kl-skills@kl-skills`.
 
 ---
 
